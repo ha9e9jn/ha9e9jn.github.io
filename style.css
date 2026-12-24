@@ -181,3 +181,20 @@ dialog:has(.virtual) .bar{position:sticky;top:-16px;z-index:1;background:#0d1418
 .shelf .catalog{display:block;max-height:70dvh;overflow:auto;background:#070c10f2;padding:0 24px;margin-top:14px;max-width:85vw}
 .shelf .catalog a{font-size:16px;letter-spacing:normal}
 .listen audio{width:100%;margin:20px 0}
+
+/* Workbench: all public works in the dock */
+.dock{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#e4e3df40 transparent}
+.dock button{flex:1 0 auto;min-width:max-content}
+.dock button:focus-visible{outline:1px solid var(--gold);outline-offset:-4px}
+.home[data-id=sixthFloor] .focus,.home[data-id=oldWorld1] .focus,.home[data-id=odyssey] .focus{inset:15% 12% 17% 48%}
+@media(max-width:730px) and (orientation:portrait){.home[data-id=sixthFloor] .focus,.home[data-id=oldWorld1] .focus,.home[data-id=odyssey] .focus{inset:39% 8% 19% 21%}.home[data-id=sixthFloor] .lead,.home[data-id=oldWorld1] .lead,.home[data-id=odyssey] .lead{top:15%}}
+/* Player room: cabin music list */
+.listen{overflow-y:auto}.listen .player{flex-wrap:wrap}
+.cabinTracks{flex:0 0 100%;width:100%;margin-top:10px}
+.cabinTracks h2{font:500 15px/1.6 var(--serif);letter-spacing:.18em;color:var(--dim);margin:26px 0 0}
+.cabinTracks .tunes{margin:6px 0 0}
+.cabinTracks .track{padding:16px 0}
+.cabinTrack{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font:19px/1.5 Georgia,serif}
+.cabinTrack>span{flex:1}.cabinTrack small{color:var(--dim);display:block;font:13px/1.7 system-ui,sans-serif}
+.listen .cabinTrack audio{width:min(46%,320px);margin:0}
+@media(max-width:730px){.cabinTrack{flex-direction:column;align-items:stretch;gap:8px}.listen .cabinTrack audio{width:100%}}
