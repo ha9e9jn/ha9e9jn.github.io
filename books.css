@@ -1,0 +1,16 @@
+/* 地球方向｜新增书稿阅读页补充样式（Grok 整理）。只新增类，不改动现有样式。 */
+.volume .bkPart{font:14px/1.6 system-ui;letter-spacing:.12em;color:var(--dim);margin:0 0 6px}
+.volume h2[id]{font-weight:500;font-size:1.18em;line-height:1.6;margin:2.2em 0 .9em}
+.volume h3[id]{font-weight:500;font-size:1.06em;line-height:1.6;margin:1.8em 0 .7em}
+.volume .bkQuote{padding-left:1.1em;border-left:2px solid var(--line);color:var(--dim)}
+.volume .bkBullet{padding-left:1.4em;text-indent:-1em}
+.volume .bkBullet:before{content:"·";margin-right:.5em;color:var(--gold)}
+.volume .bkRef{font-size:.92em;line-height:1.8}
+.volume .bkBreak{text-align:center;color:var(--dim);letter-spacing:.6em;margin:1.8em 0}
+.volume .evidence{position:relative;padding-left:1em;font-size:.93em;line-height:1.87}
+.volume .evidence:before{position:absolute;left:0;content:"·";color:var(--gold)}
+.volume .evidence a,.volume .bkRef a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.volume .bkTable{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:.9em;line-height:1.6}
+.volume .bkTable td{border:1px solid var(--line);padding:.5em .7em;vertical-align:top}
+
+.volume .tocPart{font:500 15px/1.6 system-ui;letter-spacing:.1em;color:var(--dim);margin:1.8em 0 .6em}

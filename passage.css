@@ -1,0 +1,114 @@
+/* Keep the interior, sky, particles and object hit areas in one projection. */
+.bridge{--travel:1.55s;--ease:cubic-bezier(.38,.04,.2,1);--foot:clamp(54px,8dvh,80px)}
+.passage{position:absolute;left:50%;top:0;width:max(100vw,118dvh);height:max(100dvh,47vw);transform-origin:50% 0;transform:translate(-50%,calc(50dvh - 50%)) scale(1);transition:transform var(--travel) var(--ease);isolation:isolate}
+.bridge.atHelm .passage{transform:translate(-50%,var(--landing)) scale(var(--push))}
+.bridge .passage picture,.bridge .passage picture img,.bridge .passage canvas{height:100%;width:100%;inset:0}
+.bridge .passage picture{filter:brightness(calc(.58 + var(--light,1)*.42))}
+.passage button{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.passage .album{left:16.7%;top:61%;width:28.5%;height:26%;clip-path:polygon(1% 20%,79% 0,100% 73%,7% 100%)}
+.passage .flora{left:73%;width:26%;top:3%;height:58%;clip-path:polygon(22% 7%,85% 0,100% 18%,100% 83%,78% 100%,32% 100%,34% 71%,0 59%,0 37%)}
+.passage .compass{left:60%;top:45.8%;width:5.3%;height:8.4%}
+.passage .globe{left:73%;top:55%;width:5.7%;height:10.5%}
+.flora i{position:absolute;border-radius:50%;width:24%;aspect-ratio:1;pointer-events:none;background:radial-gradient(closest-side,#ffce7970,#ff964c42 35%,#ff803800);animation:phosphor 7s ease-in-out infinite alternate}
+.flora i:first-child{left:19%;top:10%}.flora i:nth-child(2){left:27%;top:20%;animation-delay:-4s}.flora i:nth-child(3){left:40%;top:40%;animation-delay:-2s}
+@keyframes phosphor{from{opacity:.1}to{opacity:.96}}
+.passage .flora:hover i{animation:none;opacity:1;filter:brightness(1.4)}
+.passage .approach{left:42.6%;width:15.7%;top:46.6%;height:6%;min-height:44px}
+.bridge.atHelm .approach{opacity:0;pointer-events:none}
+.bridge:not(.atHelm):after{content:'';position:absolute;inset:auto 0 0;height:calc(var(--foot)*1.65);background:linear-gradient(transparent,#010509ad);pointer-events:none}
+.bridge:not(.atHelm) .deckFace{transform:translateY(103%);visibility:hidden}
+.bridge .deckFace{transition:transform 1s var(--ease),visibility 0s linear 1s;z-index:2}
+.bridge.atHelm .deckFace{transition-delay:.38s,0s}
+.bridge .radio,.bridge .compartments,.bridge .viewpoint{z-index:5}
+.bridge:not(.atHelm) :is(.radio,.compartments){bottom:calc(var(--foot)*.5 + env(safe-area-inset-bottom));color:#d9d4c7}
+.bridge:not(.atHelm) .compartments summary{color:inherit}
+.bridge .viewpoint{position:absolute;top:max(14px,env(safe-area-inset-top));left:2.6%;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 8px;color:#c4d5d7;letter-spacing:.1em;font-size:14px;text-shadow:0 2px 5px #000;transition:opacity .4s .85s}
+.viewpoint svg{width:18px;transform:rotate(-90deg)}
+.bridge:not(.atHelm) .viewpoint{visibility:hidden;opacity:0}
+body:has(.bridge.atHelm) #mini{right:16px;left:auto}
+.bridge:not(.atHelm) .onboard{right:auto;left:50%;bottom:calc(var(--foot)*.5 + env(safe-area-inset-bottom));transform:translate(-50%,50%)}
+.bridge:not(.atHelm) .onboard:before{display:none}
+.bridge:not(.atHelm) .receiver{border:0;background:none;box-shadow:none;padding:0 6px;min-height:40px;gap:8px}
+.bridge:not(.atHelm) .receiver .echo{width:29px;height:29px}
+.bridge:not(.atHelm) .receiver>span{font:14px system-ui;letter-spacing:.1em}
+.bridge:not(.atHelm) .receiver small{display:none}
+.bridge:not(.atHelm) .onboard:has(#consolePanel:not([hidden])){bottom:calc(var(--foot) + 4px);transform:translateX(-50%);z-index:7}
+.bridge:not(.atHelm) #consolePanel{max-height:calc(94dvh - var(--foot))}
+.bridge:not(.atHelm) .confirm{bottom:calc(var(--foot) + 3px);color:#e8dabc;font-size:13px}
+.bridge.atHelm .confirm{bottom:calc(var(--depth) + 11px)}
+.bridge .confirm{z-index:3}
+.bridge:not(.atHelm) .radio .ambience span{font-size:14px;letter-spacing:.1em}
+.tunes{margin-top:clamp(16px,4dvh,38px)}.track{padding-block:clamp(9px,2.3dvh,18px)}
+#order{color:#98aba8}
+@media(max-aspect-ratio:24/25){
+ .passage{width:max(100vw,49dvh);height:max(100dvh,135vw)}
+ .passage .approach{left:39%;top:51%;width:21%;height:4%}
+ .passage .album{left:17%;top:62.3%;width:31%;height:10%}
+ .passage .globe{left:73%;top:56%;width:8%;height:5%}
+ .passage .compass{left:60%;top:51.4%;width:8%;height:4.4%}
+ .passage .flora{left:69%;width:31%;top:32.5%;height:25%}
+ .flora i:first-child{left:18%;top:16%}.flora i:nth-child(2){left:27%;top:28%}.flora i:nth-child(3){left:45%;top:47%}
+}
+@media(max-width:760px),(max-height:500px){
+ .bridge:not(.atHelm) .receiver>span,.bridge:not(.atHelm) .radio .ambience span{font-size:13px}
+ .bridge:not(.atHelm) .receiver .echo{width:23px;height:23px}
+ .bridge .viewpoint{font-size:12px;gap:3px;top:5px}
+ .bridge:not(.atHelm) .confirm{font-size:11px;letter-spacing:.04em}
+ .bridge:not(.atHelm) .onboard:has(#consolePanel:not([hidden])){bottom:var(--foot)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bridge .flora i{animation:none}
+ .bridge .passage,.bridge .deckFace{transition:none}
+}
+/* The receiver is seated over the same luminous strip used to approach. */
+.bridge.atHelm .onboard{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--depth) + min(2.2dvh,22px));animation:dockReceiver 1.55s both}
+.bridge.atHelm .onboard:has(#consolePanel:not([hidden])){bottom:calc(var(--depth) + 5px);animation:none}
+.bridge.atHelm .receiver{padding:0 10px;gap:8px;min-height:40px;border-width:3px}
+.bridge.atHelm .receiver .echo{width:clamp(34px,5.1dvh,52px);height:clamp(34px,5.1dvh,52px)}
+.bridge.atHelm .receiver>span{font-size:13px;letter-spacing:.12em}
+.bridge.atHelm .receiver small{gap:7px;margin-top:0}
+.bridge.atHelm .receiver b{font-size:12px}
+.bridge.atHelm .confirm{bottom:calc(var(--depth) + 13dvh)}
+.bridge.atHelm .onboard:before{bottom:-2.2dvh;height:2.2dvh}
+@keyframes dockReceiver{0%,48%{opacity:0}100%{opacity:1}}
+@media(max-aspect-ratio:24/25){
+ .bridge.atHelm .onboard{bottom:calc(var(--depth) + 2.1dvh)}
+ .bridge.atHelm .receiver{gap:4px;padding:1px 4px}
+ .bridge.atHelm .receiver .echo{width:31px;height:31px}
+ .bridge.atHelm .receiver>span{font-size:12px;line-height:1.4}
+ .bridge.atHelm .receiver .cells{width:26px}
+ .bridge.atHelm .confirm{bottom:calc(var(--depth) + 11dvh)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .bridge.atHelm .receiver{min-height:31px;border-width:2px;padding:0 6px}
+ .bridge.atHelm .receiver .echo{width:26px;height:26px}
+ .bridge.atHelm .receiver>span{display:flex;gap:7px;font-size:12px}
+ .bridge.atHelm .receiver .cells{display:none}
+ .bridge.atHelm .onboard{bottom:calc(var(--depth) + 1.25dvh)}
+ .bridge.atHelm .confirm{bottom:calc(var(--depth) + 48px)}
+}
+@media(prefers-reduced-motion:reduce){.bridge.atHelm .onboard{animation:none}}
+
+/* One mark for the cabin and the workbench. The return control takes its place at the helm. */
+.archiveMark{
+ position:absolute;z-index:4;display:flex;align-items:center;gap:13px;
+ left:max(3.3vw,env(safe-area-inset-left));top:max(3.8dvh,env(safe-area-inset-top));
+ text-align:left;color:#f2eadd;line-height:1.2;text-shadow:0 1px 5px #020306,0 0 14px #000;
+ transition:opacity .5s .45s,visibility 0s .45s,color .25s;
+}
+.archiveMark img{width:clamp(40px,3.5vw,52px);height:auto;filter:drop-shadow(0 1px 4px #000)}
+.archiveMark span{font:500 clamp(21px,1.65vw,27px)/1.25 var(--serif);letter-spacing:.22em}
+.archiveMark small{display:block;margin-top:6px;font:400 clamp(13px,.94vw,16px)/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.09em;color:#d0cfca}
+.archiveMark:hover{color:#ffdcad}
+.atHelm .archiveMark{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s,visibility 0s .24s}
+body:has(.bridge:not(.atHelm)) #mini{right:max(3.3vw,env(safe-area-inset-right));left:auto}
+@media(max-width:700px),(max-height:520px){
+ .archiveMark{left:max(5vw,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));gap:9px}
+ .archiveMark img{width:34px}
+ .archiveMark span{font-size:18px}
+ .archiveMark small{font-size:12px;letter-spacing:.05em;margin-top:4px}
+}
+@media(max-width:540px){
+ body:has(.bridge:not(.atHelm)) #mini{top:calc(max(18px,env(safe-area-inset-top)) + 56px);left:5vw;right:auto}
+}
+@media(prefers-reduced-motion:reduce){.archiveMark,.atHelm .archiveMark{transition:none}}

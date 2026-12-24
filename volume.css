@@ -1,0 +1,77 @@
+.volume{--gold:#dfbe8e;--dim:#a5b2b5;background:#10171c;color:#e4e3df}
+.volume header{z-index:3;gap:22px}
+.volume header .tools{margin-left:auto}
+.volume header .bookReturn{border-left:1px solid var(--line);padding:0 0 0 20px;font-size:15px;letter-spacing:.1em;color:var(--gold)}
+.volume :is(h2,p){scroll-margin-top:92px}
+.volume a:hover,.volume summary:hover{color:var(--gold)}
+.volume .front{width:min(800px,88vw);padding:clamp(35px,7vh,88px) 0 110px}
+.flyleaf{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:38px}
+.flyleaf h1{font-size:clamp(40px,5.6vw,74px);font-weight:500;letter-spacing:.065em;line-height:1.3;margin:0 0 10px}
+.deckTitle{font-size:clamp(15px,1.55vw,21px);color:var(--dim);letter-spacing:.06em}
+.bookStart{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:28px;font:14px/1.6 system-ui;color:var(--gold)}
+.bookStart a{border-bottom:1px solid;padding-bottom:4px}
+.flyleaf svg{width:clamp(125px,20vw,184px);height:auto;stroke-width:.65;color:var(--gold);stroke-opacity:.75;transform:rotate(-36deg)}
+.flyleaf circle{fill:currentColor}
+.preface{border-block:1px solid var(--line);padding:13px 0}
+.preface summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font:14px/1.8 system-ui;color:var(--dim);letter-spacing:.11em}
+.preface summary::-webkit-details-marker{display:none}
+.preface summary:after{content:'＋';font-size:18px;color:var(--gold)}
+.preface[open] summary:after{content:'−'}
+.preface[open] summary{margin-bottom:20px}
+.preface p{font-size:calc(var(--size) * .9)}
+.tocHeading{font:500 14px system-ui;letter-spacing:.26em;margin:34px 0 10px;color:var(--gold)}
+nav.booklist{display:block}
+.booklist a{display:grid;grid-template-columns:5.5em 1fr 20px;align-items:center;padding:16px 0;font-size:var(--size);line-height:1.45;border-bottom:1px solid var(--line)}
+.booklist small,.booklist i,.noteJump,.notes h2 a,.noteList a{font:14px/1.5 system-ui;letter-spacing:.06em;color:var(--dim)}
+.booklist i{justify-self:end;font-size:17px;color:var(--gold)}
+.volume .front footer{margin:16px 0;border:none;font-size:13px;gap:12px}
+.volume .textPart p{text-indent:2em;margin-bottom:.78em}
+.volume :is(.textPart,.notes) h1{line-height:1.52;margin:16px 0 40px}
+.noteJump,.notes h2 a,.notes p a,.noteList a{color:var(--gold)}
+.notes h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;font-size:1.22em;margin:55px 0 15px;padding-top:20px;border-top:1px solid var(--line);line-height:1.75}
+.notes h2 a{white-space:nowrap}
+.notes p a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.notes p{font-size:calc(var(--size) * .93);line-height:1.87}
+.notes .evidence{position:relative;padding-left:1em}
+.evidence:before{position:absolute;left:0;content:'·';color:var(--gold)}
+.noteList{display:flex;flex-wrap:wrap;gap:10px 20px;margin-bottom:24px}
+.volume footer a{color:var(--gold);padding:8px 0}
+.home .dock{gap:clamp(14px,3vw,60px)}
+@media(max-width:730px){
+ .volume header{gap:10px}.volume header .bookReturn{padding-left:10px;font-size:14px}
+ .volume.read .tools{gap:7px}.volume header .tools svg{width:19px}
+ .volume .front{padding-top:38px}.flyleaf{gap:4px;margin-bottom:26px}
+ .flyleaf svg{width:22vw}.flyleaf h1{font-size:clamp(32px,9.6vw,50px);letter-spacing:.04em}
+ .deckTitle{font-size:clamp(12px,3.35vw,17px);letter-spacing:0}
+ .bookStart{gap:9px 14px;margin-top:20px;font-size:13px}
+ .booklist a{grid-template-columns:60px 1fr 16px;gap:4px;font-size:calc(var(--size) * .88);padding:15px 0}
+ .booklist small{font-size:13px}.tocHeading{margin:23px 0 4px}
+ .volume article{padding-top:36px}.volume article .bar{gap:10px}
+ .home .dock{gap:10px}.home .dock small{font-size:11px;letter-spacing:0}
+ .home .dock b{font-size:14px}.home .dock svg{height:18px;width:18px}
+ .home[data-id=cognition] .meta{font-size:12px;letter-spacing:0}
+}
+@media(max-width:420px){.volume header>a:first-child span{display:none}.volume header .tools{gap:5px}.home .dock{gap:6px}.home .dock b{font-size:13px}.home .dock small{font-size:10px}}
+@media(max-width:350px){.volume header{gap:6px}.volume header .bookReturn{padding-left:6px}.home .dock small{display:none}}
+.bookDesk{position:absolute;inset:0;z-index:-2;overflow:hidden;perspective:1500px;background:linear-gradient(135deg,#071015 13%,#080e1177 36%,transparent 63%,#020609 91%),repeating-linear-gradient(166deg,#77818808 0,transparent 1px 4px),radial-gradient(ellipse at 61% 40%,#687076,#29333a 40%,#101719 72%)}
+.bookDesk:before{content:'';position:absolute;inset:-2% -2% auto;height:23%;transform:rotate(-4deg);background:linear-gradient(0deg,#040708 1%,#384146 3%,#070a0d 5%,#090e12 8%,#21292c 10%,#04090e 12%);box-shadow:0 13px 35px #0009}
+.bound{position:absolute;top:46%;left:67%;width:min(31vw,43vh);aspect-ratio:.726;transform:translate(-50%,-50%) rotateX(27deg) rotateZ(-12deg);box-shadow:14px 32px 13px #030507dd,30px 60px 75px #000b;container-type:inline-size}
+.bound:before{content:'';position:absolute;inset:8% .5% -3% .7%;background:repeating-linear-gradient(#b2a689 0,#938974 1px,#ccc2a7 2px);border-radius:2% 0 1% 2%;box-shadow:0 4px 1px #1a272c,0 6px 0 #080e10;transform:skewX(.9deg)}
+.jacket{position:absolute;inset:0;border-radius:3% 1% 1% 3%;text-align:center;padding:19% 4% 0 10%;color:#ecd3a5;background:linear-gradient(90deg,#070c0e,#445762 2%,#192d39 5%,#08131a 6%,#4a5c61 6.8%,transparent 8%),repeating-linear-gradient(2deg,#859da511 0,transparent 1px 3px),repeating-linear-gradient(92deg,#02071633 0,transparent 1px 3px),linear-gradient(133deg,#334d58,#112532 55%,#0c1a23);box-shadow:inset 0 1px 2px #b3c9c8,1px 2px 3px #000;letter-spacing:.06em;font:500 13.2cqw/1.45 var(--serif);text-shadow:0 1px 2px black}
+.jacket small{display:block;font:3.7cqw/2 var(--serif);letter-spacing:.1em}
+.jacket svg{display:block;width:72%;height:auto;margin:14% auto;color:#e5c38d;stroke-width:.7;transform:rotate(-36deg)}
+.jacket circle{fill:currentColor}
+.home[data-id=cognition] .focus{inset:15% 12% 17% 48%}
+@media(max-width:730px) and (orientation:portrait){
+ .bound{width:min(52vw,31svh);left:58%;top:57%}
+ .home[data-id=cognition] .lead{top:15%}
+ .home[data-id=cognition] .focus{inset:39% 8% 19% 21%}
+ .home[data-id=cognition] .open{font-size:13px;padding:9px 18px}
+ .home[data-id=cognition] .lead h1{margin-bottom:12px}
+ .bookDesk:before{height:12%}
+}
+.volume .front{overflow-x:clip}
+.volume .textPart h1+p{text-indent:0}
+@media(max-width:730px) and (orientation:portrait){
+ .home[data-id=cognition] .ambience{top:auto;bottom:16.5%;right:var(--pad)}
+}

@@ -1,0 +1,10 @@
+.compartments{position:absolute;bottom:var(--floor);left:var(--edge);z-index:1}
+.compartments summary{display:flex;align-items:center;justify-content:center;gap:9px;list-style:none;background:linear-gradient(#242324,#0b0c0e);box-shadow:0 0 0 2px #060708,0 2px 5px #000;border:1px solid #484139;border-radius:5px;color:#e2c29a;padding:0 14px;height:42px;letter-spacing:.14em;cursor:pointer;font-size:14px}
+.compartments summary::-webkit-details-marker{display:none}
+.compartments summary svg{width:17px;height:17px}
+.compartments nav{position:absolute;bottom:calc(100% + 10px);left:0;width:155px;flex-direction:column;align-items:stretch;gap:0;background:#0e1316f5;box-shadow:0 4px 24px #000b;border:1px solid #63615b;border-radius:5px;padding:5px}
+.compartments a,.compartments button{padding:11px 18px;text-align:left;font-size:15px;letter-spacing:.13em}
+.compartments a:hover,.compartments button:hover,.compartments[open] summary,.compartments summary:hover{color:#ffdbac;background:#393128}
+.compartments button{border-top:1px solid var(--line)}
+.compartments nav{max-height:calc(100dvh - 104px);overflow-y:auto}
+.bridge.atHelm .compartments nav{max-height:calc(100dvh - var(--floor) - 60px)}
