@@ -20,16 +20,18 @@ const libraryPages=(()=>{
    '《AI认知战》'+p.tag+'。'+first,'book.webp',{position:i+1,isPartOf:{'@type':'Book',name:volume.title,url:entries.cognition.url}})
  }
  entries.cognition.schema.hasPart=volume.parts.map((p,i)=>({'@type':'Chapter',name:p.title,url:entries['cognition/'+i].url}))
- const bookSlugs={sixthFloor:'/sixth-floor',oldWorld1:'/old-world-unextinguished',mondayEight:'/monday-eight',worldEcho:'/world-echo'}
+ const bookSlugs={sixthFloor:'/sixth-floor',oldWorld1:'/old-world-unextinguished',mondayEight:'/monday-eight',worldEcho:'/world-echo',after:'/after-judgment'}
  if(typeof rcVolumes!=='undefined'){
   for(const [bookId,basePath] of Object.entries(bookSlugs)){
    const vol=rcVolumes[bookId]
    if(!vol)continue
-   add(bookId,basePath,vol.title,'Book',vol.sub+'。'+vol.version+'，可分篇阅读。','book.webp',{bookEdition:vol.version})
+   const tocPath=bookId==='after'?basePath+'/contents':basePath
+   add(bookId,tocPath,vol.title,'Book',vol.sub+'。'+vol.version+'，可分篇阅读。','book.webp',{bookEdition:vol.version})
    for(const [i,p] of vol.parts.entries()){
     const label=p.title?(p.tag+'　'+p.title):p.tag
     const firstLine=(p.lines.find(l=>l.startsWith('<p')&&!l.includes('bkBreak'))||p.lines[0]||'').replace(/<[^>]*>/g,'').slice(0,90)
-    add(bookId+'/'+i,basePath+'/'+p.slug,label+'｜'+vol.title,'Chapter',
+    const partPath=p.slug?(basePath+'/'+p.slug):basePath
+    add(bookId+'/'+i,partPath,label+'｜'+vol.title,'Chapter',
      '《'+vol.title+'》'+label+'。'+firstLine,'book.webp',{position:i+1,isPartOf:{'@type':'Book',name:vol.title,url:entries[bookId].url}})
    }
    entries[bookId].schema.hasPart=vol.parts.map((p,i)=>({'@type':'Chapter',name:p.title||p.tag,url:entries[bookId+'/'+i].url}))
@@ -43,7 +45,7 @@ const libraryPages=(()=>{
   {duration:'PT38S',contentUrl:origin+'/also_right.mp4',thumbnailUrl:origin+'/poster_also_right.jpg',uploadDate:'2026-12-25',encodingFormat:'video/mp4'})
  add('iGotIt','/i-got-it','I Got It（我懂了）','VideoObject','《I Got It》（我懂了），一部 25 秒的短片。','poster_i_got_it.jpg',
   {duration:'PT25S',contentUrl:origin+'/i_got_it.mp4',thumbnailUrl:origin+'/poster_i_got_it.jpg',uploadDate:'2026-12-25',encodingFormat:'video/mp4'})
- for(const [k,slug,section] of [['letter','old-post','小说第一章'],['bell','doorbell','小说第一章'],['after','after-judgment','《判断之后》序章节选']]){
+ for(const [k,slug,section] of [['letter','old-post','小说第一章'],['bell','doorbell','小说第一章']]){
   const start=manuscripts[k].split(/\r?\n/).filter(Boolean).slice(0,k==='bell'?3:2).join('')
   add(k,'/'+slug,titles[k],'CreativeWork',section+'。'+start,k==='letter'?'letter.webp':'cabin-preview.jpg')
  }
@@ -60,7 +62,7 @@ const libraryPages=(()=>{
   const cleanPath=loc.pathname.length>1?loc.pathname.replace(/\/+$/,''):loc.pathname
   const page=byPath.get(loc.pathname)||byPath.get(cleanPath)||home
   const id=legacy?legacy[1]:Object.hasOwn(entries,hash)||hash==='desk'||hash==='observatory'?hash:page.id
-  const isBookPart=/^(?:cognition|sixthFloor|oldWorld1|mondayEight|worldEcho)\/\d+$/.test(id)
+  const isBookPart=/^(?:cognition|sixthFloor|oldWorld1|mondayEight|worldEcho|after)\/\d+$/.test(id)
   const target=legacy?.[2]||(isBookPart&&/^(p\d{1,4}|ref[0-7])$/.test(hash)?hash:'')
   return {id,target}
  }

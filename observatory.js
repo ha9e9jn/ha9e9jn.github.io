@@ -37,7 +37,7 @@ function mountObservatory(stage,pending){
    return '<div class="skyday"><div class="measure"><span style="bottom:'+v/high*100+'%">'+(known?n(v):'—')+'</span><i style="height:'+v/high*100+'%"></i></div><small>'+(i===6?'今天':i===5?'昨天':day.slice(5).replace('-','/'))+'</small></div>'
   }).join('')
   const films=[['开始播放',t.film,'film'],['看完短片',t.finish,'film']]
-  const writing=[['AI认知战',t.book,'cognition'],['旧邮路里回来的东西',t.letter,'letter'],['门铃坏了三个月',t.bell,'bell'],['我们凭什么说一件事情已经结束',t.after,'after']]
+  const writing=[['AI认知战',t.book,'cognition'],['旧邮路里回来的东西',t.letter,'letter'],['门铃坏了三个月',t.bell,'bell'],['判断之后',t.after,'after']]
   const songs=[['我以为我还来得及 · 夜班车',t.night,'music'],['Through the Viewing Glass',t.glass],['A Measure of Solitude',t.cabin],['Orbits of Solitude',t.orbits],['Where the Stream Bends',t.bends]].sort((a,b)=>b[1]-a[1])
   const chapters=volume.parts.map((p,i)=>[p.tag,t['part'+i],'cognition/'+i])
   out.innerHTML='<div class="skyline"><span>'+(t.first?'自 '+t.first.replaceAll('-','.')+' 起':'尚无来访记录')+'</span><span>北京时间 · '+days[6].day.replaceAll('-','.')+'</span></div>'+

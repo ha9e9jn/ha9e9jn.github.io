@@ -14,3 +14,8 @@
 .volume .bkTable td{border:1px solid var(--line);padding:.5em .7em;vertical-align:top}
 
 .volume .tocPart{font:500 15px/1.6 system-ui;letter-spacing:.1em;color:var(--dim);margin:1.8em 0 .6em}
+
+.volume .bkTableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+.volume .bkTableWrap .bkTable{margin:0}
+.volume .bkTable th{border:1px solid var(--line);padding:.5em .65em;vertical-align:top;text-align:left;font-weight:500;color:var(--gold)}
+@media (max-width:600px){.volume .bkTable{font-size:.82em}.volume .bkTable th,.volume .bkTable td{padding:.4em .45em}}

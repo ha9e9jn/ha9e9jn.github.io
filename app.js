@@ -34,7 +34,7 @@ const works={
  alsoRight:['它也说我没错','短片','','00:38','film','它也说我没错'],
  iGotIt:['I Got It（我懂了）','短片','','00:25','film','I Got It（我懂了）'],
  bell:['门铃坏了三个月','小说','世界残响事务所 · 今天正常营业','第一章','book'],
- after:['我们凭什么说一件事情已经结束','书稿','判断之后','序章节选','book']
+ after:['判断之后','书籍','行动如何结束，现实如何继续','序章、22 章与后记','book']
 }
 const featured=['cognition','sixthFloor','oldWorld1','mondayEight','worldEcho','odyssey','letter','music','film','alsoRight','iGotIt','bell','after']
 let chosen='letter',current='',cachedTime=0,timer,persistTimer
@@ -203,7 +203,7 @@ function desk(){
  const [t,type,more,sub,pic]=works[chosen],music=chosen==='music'
  return '<section class="home" data-id="'+chosen+'">'+deskScene()+'<div class="veil"></div><header><a class="brand" href="/" aria-label="返回驾驶室" title="返回驾驶室"><img src="/mark.svg" alt=""><span>地球方向<small class="backBridge">‹ 返回驾驶室</small></span></a><nav>'+cabinSwitch+act("window","航行状态","orbit","action",'<span class="optional">航行状态</span>')+library+'</nav></header>'+
  '<div class="lead"><div class="meta">'+type+'　/　'+(more||sub)+'</div><h1>'+t+'</h1><div class="row" style="gap:22px">'+
- (music?act("toggle","播放歌曲","play","open playButton","播放歌曲")+'<a class="tiny" href="/night-bus">单曲页</a>':'<a class="open" href="'+libraryPages.href(chosen)+'">'+(isFilm(chosen)?icon('play')+'观看短片':icon('book')+(chosen==='cognition'?'翻开全书':chosen==='odyssey'?'阅读全文':'阅读第一章'))+'</a>')+
+ (music?act("toggle","播放歌曲","play","open playButton","播放歌曲")+'<a class="tiny" href="/night-bus">单曲页</a>':'<a class="open" href="'+libraryPages.href(chosen)+'">'+(isFilm(chosen)?icon('play')+'观看短片':icon('book')+(chosen==='cognition'||chosen==='after'?'翻开全书':chosen==='odyssey'?'阅读全文':'阅读第一章'))+'</a>')+
  '</div></div><a class="focus" href="'+libraryPages.href(chosen)+'" aria-label="打开'+t+'"></a><div class="dock" role="tablist" aria-label="桌上作品">'+
  featured.map(k=>'<button role="tab" aria-label="'+works[k][0]+'" aria-selected="'+(k===chosen)+'" data-pick="'+k+'">'+icon(works[k][4])+'<span><small>'+works[k][1]+'　/　'+works[k][3]+'</small><b>'+(k==='letter'?works[k][5]:k==='music'?'夜班车':works[k][0])+'</b></span></button>').join('')+'</div></section>'
 }
@@ -241,7 +241,8 @@ function bookRoute(){
 }
 function savedPlace(bookId,key){
  const vol=allVolumes[bookId]
- const place=saved(bookKey(bookId,key))||''
+ let place=saved(bookKey(bookId,key))||''
+ if(!place&&bookId==='after'&&key==='bookPin'&&Number(saved('markafter'))>0)place='0/p'+(Number(saved('markafter'))-1)
  if(key==='bookLast'&&place===saved(bookKey(bookId,'bookPin')))return ''
  const m=place.match(/^(\d+)\/(p\d{1,4})$/)
  if(!m)return ''
@@ -280,7 +281,8 @@ function bookPage(bookId){
    const foot=i===last?'<a href="'+tocHref+'">回到目录</a>':'<a href="'+bookLink(bookId,i+1)+'">'+(bookId==='cognition'&&i===7?'附录':'下一篇')+'　→</a>'
    const lead=notes?'<nav class="noteList" aria-label="各篇注脚">'+vol.parts.slice(0,8).map((v,n)=>'<a href="'+bookLink(bookId,8,'ref'+n)+'">'+v.tag+'</a>').join('')+'</nav>':''
    const lines=p.lines.map((html,n)=>notes&&html.startsWith('<h2')?html.replace('</h2>','<a href="'+bookLink(bookId,+html.match(/ref(\d)/)[1])+'">读原篇</a></h2>'):(html.startsWith('<p')&&/\bid="/.test(html)?html:html.replace(/^<p(?=[ >])/,'<p id="p'+n+'"'))).join('')
-   body='<div class="bar"><a class="sub" href="'+tocHref+'">'+vol.title+'　/　'+p.tag+'</a>'+(bookId==='cognition'&&!notes?'<a class="noteJump" href="'+bookLink(bookId,8,'ref'+i)+'">本篇注脚 ↗</a>':'')+'</div>'+
+   const legacyResume=bookId==='after'&&i===0&&Number(saved('markafter'))>0?act('resume','回到书签','','tiny','回到书签'):''
+   body='<div class="bar"><a class="sub" href="'+tocHref+'">'+vol.title+'　/　'+p.tag+'</a>'+(bookId==='cognition'&&!notes?'<a class="noteJump" href="'+bookLink(bookId,8,'ref'+i)+'">本篇注脚 ↗</a>':'')+legacyResume+'</div>'+
     '<h1>'+(p.title||p.tag)+'</h1>'+lead+lines+'<footer class="bar"><a href="'+(i?bookLink(bookId,i-1):tocHref)+'">←　'+(i?'上一篇':'目录')+'</a>'+foot+'</footer>'
  }
  return '<div class="view read volume '+(saved('tone')==='paper'?'paper':'')+'" style="--size:'+(Number(saved('font'))||20)+'px">'+nav+'<article class="'+(i===-1?'front':(bookId==='cognition'&&i===8)?'notes':'textPart')+'">'+body+'</article></div>'
@@ -297,6 +299,7 @@ function rememberBook(manual=false){
  if(!at)return
  const place=i+'/'+at.id
  saved(bookKey(bookId,manual?'bookPin':'bookLast'),place)
+ if(manual&&bookId==='after'&&i===0&&/^p\d+$/.test(at.id))saved('markafter',String(Number(at.id.slice(1))+1))
  if(manual)toast(saved(bookKey(bookId,'bookPin'))===place?'已保存书签 · '+vol.parts[i].tag:'此浏览器无法保存书签')
 }
 function positionBook(){
@@ -320,7 +323,7 @@ function readPage(k){
  const tools=cabinSwitch+act('font','切换字号','','action','字<span class="optional">号</span>')+act('tone','切换阅读底色','theme')+act('mark','保存书签','mark')
  return '<div class="view read '+(saved('tone')==='night'?'':'paper')+'" style="--size:'+size+'px">'+top(tools)+'<article><div class="bar"><span class="sub">'+more+'　/　'+sub+'</span>'+(Number(saved('mark'+k))>0?act('resume','回到书签','','tiny','回到书签'):'')+'</div><h1>'+t+'</h1>'+
  (k==='odyssey'&&typeof rcEssays!=='undefined'?rcEssays.odyssey.body:manuscripts[k]).split(/\r?\n/).filter(p=>p.trim()).map(p=>'<p>'+p.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>').join('')+
- '<footer class="bar"><span>'+(k==='after'?'序章节选完':k==='odyssey'?'全文完':'第一章完')+'</span>'+(k==='bell'?'<a href="/world-echo">阅读《世界残响事务所》　→</a>':'')+'<a class="action" href="/#desk">回到工作台</a></footer></article></div>'
+ '<footer class="bar"><span>'+(k==='odyssey'?'全文完':'第一章完')+'</span>'+(k==='bell'?'<a href="/world-echo">阅读《世界残响事务所》　→</a>':'')+'<a class="action" href="/#desk">回到工作台</a></footer></article></div>'
 }
 function player(){return '<div class="view listen">'+top('')+'<div class="player"><img src="/cover.webp" alt="夜班车，车窗外的路灯"><div class="panel"><div class="meta">单曲　/　夜班车</div><h1>我以为我还来得及</h1><div class="timeline"><div class="wave">'+shape.map(v=>'<i style="height:'+Math.min(98,Math.max(4,(v-24)*1.6))+'%"></i>').join('')+'</div><input aria-label="歌曲进度" type="range" min="0" max="216" step=".1" value="0"></div><div class="time bar"><span id="time">00:00</span>03:36</div><div class="row transport">'+act('back','后退十秒','back','circle')+act('toggle','播放','play','big circle playButton')+act('next','前进十秒','next','circle')+'</div></div></div>'+cabinTracks()+'</div>'}
 function cabinTracks(){return '<section class="cabinTracks" aria-label="舱内音乐"><h2>舱内音乐</h2><div class="tunes">'+tracks.map(({title:name,seconds},i)=>'<button class="track" data-tune="'+i+'"><span class="circle"></span><span>'+name+'<small>纯音乐　/　'+time(seconds)+'</small></span></button>').join('')+'</div></section>'}

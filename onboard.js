@@ -58,14 +58,14 @@ const onboard = (()=>{
      response='<p>飞船沿预定航线自动巡航。点正中发蓝光的屏幕靠近驾驶台。轻触左侧星图开启扫描，前窗会标出探测到的碎岩。点「量程」可以看得更远。</p><p>右侧船形图上，点船首开关前照灯，点两翼开关舷灯，点中央调节舱内亮度。滑轨调节推力。「操控」里可以切换舷窗滤光、开启网格和航迹投影。</p><p class="remark">R 开关扫描，W 和 S 调节推力，P 暂停或继续。</p>'+button('flight','看看现在的航向')
    }else if(page==='shelf'){
      heading='想看哪一份？'
-     response='<div class="prompts">'+Object.keys(titles).map(k=>button(k,'《'+titles[k]+'》<em>'+(k==='cognition'?'全书':k==='after'?'序章节选':'第一章')+'</em>')).join('')+'</div>'
+     response='<div class="prompts">'+Object.keys(titles).map(k=>button(k,'《'+titles[k]+'》<em>'+(k==='cognition'||k==='after'?'全书':'第一章')+'</em>')).join('')+'</div>'
    }else if(Object.hasOwn(titles,page)){
      book=page
      const {blocks,index}=pages(book)
      heading='《'+titles[book]+'》'
      response='<div class="bookPiece">'+blocks[index].map(p=>'<p>'+bodyText(p)+'</p>').join('')+'</div>'+
        '<div class="turnPage"><button data-query="prev" '+(index?'':'disabled')+'>上一页</button><small>'+(index+1)+' / '+blocks.length+'</small><button data-query="next" '+(index+1===blocks.length?'disabled':'')+'>下一页</button></div>'+
-       '<div class="turnPage">'+button('shelf','换一本')+(book==='cognition'?'<a href="/ai-cognition">全书目录</a><a href="/ai-cognition/prologue">读序幕</a>':'<a href="'+libraryPages.href(book)+'">打开阅读页</a>')+'</div>'
+       '<div class="turnPage">'+button('shelf','换一本')+(book==='cognition'?'<a href="/ai-cognition">全书目录</a><a href="/ai-cognition/prologue">读序幕</a>':book==='after'?'<a href="/after-judgment/contents">全书目录</a><a href="/after-judgment">读序章</a>':'<a href="'+libraryPages.href(book)+'">打开阅读页</a>')+'</div>'
    }
    body.innerHTML='<h2>'+heading+'</h2>'+response
    root.querySelector('[data-query=home]').disabled=page==='home'
