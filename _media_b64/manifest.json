@@ -1,0 +1,61 @@
+[
+ {
+  "path": "also_right.mp4",
+  "bytes": 27404402,
+  "sha256": "332779a3262a96a071b000e258e5e2250f0cc87c924ff508dfbd8cd316d5c1a3",
+  "chunks": [
+   "also_right.mp4.00.b64",
+   "also_right.mp4.01.b64",
+   "also_right.mp4.02.b64",
+   "also_right.mp4.03.b64",
+   "also_right.mp4.04.b64",
+   "also_right.mp4.05.b64",
+   "also_right.mp4.06.b64",
+   "also_right.mp4.07.b64",
+   "also_right.mp4.08.b64",
+   "also_right.mp4.09.b64",
+   "also_right.mp4.10.b64",
+   "also_right.mp4.11.b64",
+   "also_right.mp4.12.b64",
+   "also_right.mp4.13.b64",
+   "also_right.mp4.14.b64",
+   "also_right.mp4.15.b64",
+   "also_right.mp4.16.b64",
+   "also_right.mp4.17.b64",
+   "also_right.mp4.18.b64",
+   "also_right.mp4.19.b64",
+   "also_right.mp4.20.b64",
+   "also_right.mp4.21.b64",
+   "also_right.mp4.22.b64"
+  ]
+ },
+ {
+  "path": "i_got_it.mp4",
+  "bytes": 6967652,
+  "sha256": "53b3e4717b31a48174a4e8825545612a0aec0e3da0b703b87e75411f11c1440b",
+  "chunks": [
+   "i_got_it.mp4.00.b64",
+   "i_got_it.mp4.01.b64",
+   "i_got_it.mp4.02.b64",
+   "i_got_it.mp4.03.b64",
+   "i_got_it.mp4.04.b64",
+   "i_got_it.mp4.05.b64"
+  ]
+ },
+ {
+  "path": "poster_also_right.jpg",
+  "bytes": 157056,
+  "sha256": "fd9233175ca63409ed3933268e1361204ff2f0a689cc430762e72f8bb54f201d",
+  "chunks": [
+   "poster_also_right.jpg.00.b64"
+  ]
+ },
+ {
+  "path": "poster_i_got_it.jpg",
+  "bytes": 149144,
+  "sha256": "57cb60912e629f7f791c776764aa7d374ed5fdd1fcd9b6bde345b25014805575",
+  "chunks": [
+   "poster_i_got_it.jpg.00.b64"
+  ]
+ }
+]
