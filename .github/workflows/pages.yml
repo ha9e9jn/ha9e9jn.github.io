@@ -21,6 +21,21 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Restore media stored as base64 chunks
+        run: |
+          if [ -f _media_b64/manifest.json ]; then
+            python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          root = Path('_media_b64')
+          for item in json.loads((root / 'manifest.json').read_text()):
+              data = b''.join(base64.b64decode((root / c).read_text()) for c in item['chunks'])
+              assert len(data) == item['bytes'], item['path']
+              assert hashlib.sha256(data).hexdigest() == item['sha256'], item['path']
+              Path(item['path']).write_bytes(data)
+              print('restored', item['path'], len(data))
+          PY
+          fi
       - name: Stage static site
         run: |
           mkdir -p /tmp/site

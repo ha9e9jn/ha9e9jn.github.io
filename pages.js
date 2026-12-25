@@ -39,6 +39,10 @@ const libraryPages=(()=>{
   {duration:'PT3M36S',audio:{'@type':'AudioObject',contentUrl:origin+'/night.mp3',encodingFormat:'audio/mpeg'}})
  add('film','/upstairs','楼下的上来了','VideoObject','《楼下的上来了》，一部 38 秒的短片。','poster.jpg',
   {duration:'PT38S',contentUrl:origin+'/film.mp4',thumbnailUrl:origin+'/poster.jpg',uploadDate:'2026-12-24',encodingFormat:'video/mp4'})
+ add('alsoRight','/also-right','它也说我没错','VideoObject','《它也说我没错》，一部 38 秒的短片。','poster_also_right.jpg',
+  {duration:'PT38S',contentUrl:origin+'/also_right.mp4',thumbnailUrl:origin+'/poster_also_right.jpg',uploadDate:'2026-12-25',encodingFormat:'video/mp4'})
+ add('iGotIt','/i-got-it','I Got It（我懂了）','VideoObject','《I Got It》（我懂了），一部 25 秒的短片。','poster_i_got_it.jpg',
+  {duration:'PT25S',contentUrl:origin+'/i_got_it.mp4',thumbnailUrl:origin+'/poster_i_got_it.jpg',uploadDate:'2026-12-25',encodingFormat:'video/mp4'})
  for(const [k,slug,section] of [['letter','old-post','小说第一章'],['bell','doorbell','小说第一章'],['after','after-judgment','《判断之后》序章节选']]){
   const start=manuscripts[k].split(/\r?\n/).filter(Boolean).slice(0,k==='bell'?3:2).join('')
   add(k,'/'+slug,titles[k],'CreativeWork',section+'。'+start,k==='letter'?'letter.webp':'cabin-preview.jpg')

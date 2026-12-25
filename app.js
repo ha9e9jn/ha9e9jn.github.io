@@ -29,10 +29,12 @@ const works={
  letter:['旧邮路里回来的东西','小说','世界残响 · 未寄之信','第一章','mail','未寄之信'],
  music:['我以为我还来得及','歌曲','夜班车','03:36','music','夜班车'],
  film:['楼下的上来了','短片','','00:38','film','楼下的上来了'],
+ alsoRight:['它也说我没错','短片','','00:38','film','它也说我没错'],
+ iGotIt:['I Got It（我懂了）','短片','','00:25','film','I Got It（我懂了）'],
  bell:['门铃坏了三个月','小说','世界残响事务所 · 今天正常营业','第一章','book'],
  after:['我们凭什么说一件事情已经结束','书稿','判断之后','序章节选','book']
 }
-const featured=['cognition','sixthFloor','oldWorld1','odyssey','letter','music','film','bell','after']
+const featured=['cognition','sixthFloor','oldWorld1','odyssey','letter','music','film','alsoRight','iGotIt','bell','after']
 let chosen='letter',current='',cachedTime=0,timer,persistTimer
 function saved(key,value){try{if(value===undefined)return localStorage.getItem('ew1'+key);localStorage.setItem('ew1'+key,value)}catch{}}
 function toast(s){clearTimeout(timer);let el=$('#toast');el.innerText=s;el.style.opacity=1;timer=setTimeout(()=>el.style.opacity=0,2400)}
@@ -169,7 +171,7 @@ function seekCabin(){if($('#pos')){$('#pos').max=(Number.isFinite(cabin.duration
 cabin.ontimeupdate=cabin.onloadedmetadata=seekCabin
 cabin.onpause=cabin.onplay=updateTracks
 cabin.onended=()=>{
- if(!cabin.loop&&cabin.ended&&song.paused&&current!=='film')playTune((track+1)%tracks.length)
+ if(!cabin.loop&&cabin.ended&&song.paused&&!isFilm(current))playTune((track+1)%tracks.length)
  else updateTracks()
 }
 function playTune(i){
@@ -187,9 +189,11 @@ function orbitSeal(){
  return '<svg viewBox="-92 -92 184 184" aria-hidden="true">'+paths+'<circle r="4"/></svg>'
 }
 const sceneImages=['letter','music','film']
+const films={film:{src:'/film.mp4',poster:'/poster.jpg'},alsoRight:{src:'/also_right.mp4',poster:'/poster_also_right.jpg'},iGotIt:{src:'/i_got_it.mp4',poster:'/poster_i_got_it.jpg'}}
+const isFilm=k=>Object.hasOwn(films,k)
 const deskBook=(title,sub)=>'<div aria-hidden="true" class="bookDesk"><div class="bound"><div class="jacket"><div>'+title+'</div><small>'+sub+'</small>'+orbitSeal()+'</div></div></div>'
 function deskScene(){
- if(sceneImages.includes(chosen))return '<img src="/'+chosen+'.webp" class="scene" alt="">'
+ if(sceneImages.includes(chosen)||isFilm(chosen))return '<img src="/'+(isFilm(chosen)?'film':chosen)+'.webp" class="scene" alt="">'
  if(chosen==='cognition')return deskBook(volume.title,volume.sub)
  return deskBook(works[chosen][0],works[chosen][2]||works[chosen][1])
 }
@@ -197,7 +201,7 @@ function desk(){
  const [t,type,more,sub,pic]=works[chosen],music=chosen==='music'
  return '<section class="home" data-id="'+chosen+'">'+deskScene()+'<div class="veil"></div><header><a class="brand" href="/" aria-label="返回驾驶室" title="返回驾驶室"><img src="/mark.svg" alt=""><span>地球方向<small class="backBridge">‹ 返回驾驶室</small></span></a><nav>'+cabinSwitch+act("window","航行状态","orbit","action",'<span class="optional">航行状态</span>')+library+'</nav></header>'+
  '<div class="lead"><div class="meta">'+type+'　/　'+(more||sub)+'</div><h1>'+t+'</h1><div class="row" style="gap:22px">'+
- (music?act("toggle","播放歌曲","play","open playButton","播放歌曲")+'<a class="tiny" href="/night-bus">单曲页</a>':'<a class="open" href="'+libraryPages.href(chosen)+'">'+(chosen==='film'?icon('play')+'观看短片':icon('book')+(chosen==='cognition'?'翻开全书':chosen==='odyssey'?'阅读全文':'阅读第一章'))+'</a>')+
+ (music?act("toggle","播放歌曲","play","open playButton","播放歌曲")+'<a class="tiny" href="/night-bus">单曲页</a>':'<a class="open" href="'+libraryPages.href(chosen)+'">'+(isFilm(chosen)?icon('play')+'观看短片':icon('book')+(chosen==='cognition'?'翻开全书':chosen==='odyssey'?'阅读全文':'阅读第一章'))+'</a>')+
  '</div></div><a class="focus" href="'+libraryPages.href(chosen)+'" aria-label="打开'+t+'"></a><div class="dock" role="tablist" aria-label="桌上作品">'+
  featured.map(k=>'<button role="tab" aria-label="'+works[k][0]+'" aria-selected="'+(k===chosen)+'" data-pick="'+k+'">'+icon(works[k][4])+'<span><small>'+works[k][1]+'　/　'+works[k][3]+'</small><b>'+(k==='letter'?works[k][5]:k==='music'?'夜班车':works[k][0])+'</b></span></button>').join('')+'</div></section>'
 }
@@ -318,7 +322,7 @@ function readPage(k){
 }
 function player(){return '<div class="view listen">'+top('')+'<div class="player"><img src="/cover.webp" alt="夜班车，车窗外的路灯"><div class="panel"><div class="meta">单曲　/　夜班车</div><h1>我以为我还来得及</h1><div class="timeline"><div class="wave">'+shape.map(v=>'<i style="height:'+Math.min(98,Math.max(4,(v-24)*1.6))+'%"></i>').join('')+'</div><input aria-label="歌曲进度" type="range" min="0" max="216" step=".1" value="0"></div><div class="time bar"><span id="time">00:00</span>03:36</div><div class="row transport">'+act('back','后退十秒','back','circle')+act('toggle','播放','play','big circle playButton')+act('next','前进十秒','next','circle')+'</div></div></div>'+cabinTracks()+'</div>'}
 function cabinTracks(){return '<section class="cabinTracks" aria-label="舱内音乐"><h2>舱内音乐</h2><div class="tunes">'+tracks.map(({title:name,seconds},i)=>'<button class="track" data-tune="'+i+'"><span class="circle"></span><span>'+name+'<small>纯音乐　/　'+time(seconds)+'</small></span></button>').join('')+'</div></section>'}
-function movie(){return '<div class="view movie">'+top('')+'<video src="/film.mp4" poster="/poster.jpg" controls playsinline preload="metadata" aria-label="楼下的上来了"></video><h1>楼下的上来了</h1><div class="sub">'+works.film[3]+'</div></div>'}
+function movie(k='film'){const f=films[k],t=works[k][0];return '<div class="view movie">'+top('')+'<video src="'+f.src+'" poster="'+f.poster+'" controls playsinline preload="metadata" aria-label="'+t+'"></video><h1>'+t+'</h1><div class="sub">'+works[k][3]+'</div><nav class="filmList" aria-label="放映室短片">'+Object.keys(films).map(id=>'<a href="'+libraryPages.href(id)+'"'+(id===k?' aria-current="page"':'')+'>'+works[id][0]+'<small>'+works[id][3]+'</small></a>').join('')+'</nav></div>'}
 const time=x=>[Math.floor(x/60),Math.floor(x%60)].map(v=>('0'+v).slice(-2)).join(':')
 function syncTime(){
  if($('#time')){
@@ -330,7 +334,7 @@ function syncTime(){
 }
 function audioUI(){
  let play=song.paused,txt=play?(song.ended?'重新播放':song.currentTime?'继续播放':'播放歌曲'):'暂停播放'
- mini.hidden=!cachedTime||current==='music'||current==='film'||song.ended||(current==='desk'&&chosen==='music')
+ mini.hidden=!cachedTime||current==='music'||isFilm(current)||song.ended||(current==='desk'&&chosen==='music')
  mini.innerHTML=mini.hidden?'':act('toggle',txt,play?'play':'pause','circle')+'<a href="/night-bus">夜班车　<span id="minitime"></span></a>'+act('stop','关闭播放器','close','tiny')
  document.querySelectorAll('.playButton').forEach(b=>{b.innerHTML=icon(play?'play':'pause')+(b.classList.contains('open')?txt:'');b.title=txt;b.setAttribute('aria-label',txt)})
  syncTime()
@@ -338,7 +342,7 @@ function audioUI(){
 song.ontimeupdate=syncTime;song.onplay=()=>{waiting=false;cabin.pause();cachedTime=1;audioUI()};song.onpause=song.onended=audioUI
 song.onerror=()=>toast('音频未能载入，请重新打开单曲')
 if('scrollRestoration' in history)history.scrollRestoration='manual'
-let lastVideo=0
+let lastVideo=0,lastVideoKey=''
 cabin.addEventListener('play',()=>{song.pause()})
 function render(){
  clearTimeout(bookTimer)
@@ -351,9 +355,9 @@ function render(){
  if(!Object.hasOwn(works,k)&&k!=='desk'&&k!=='observatory')k='bridge'
  if(stopCruise){stopCruise();stopCruise=null;onboard.unmount()}
  if(drawer.open)drawer.close()
- if($('video')){lastVideo=$('video').ended?0:$('video').currentTime;$('video').pause()}
- if(k==='film')song.pause()
- if(k==='film'||k==='music'){waiting=false;cabin.pause()}
+ if($('video')){lastVideo=$('video').ended?0:$('video').currentTime;lastVideoKey=current;$('video').pause()}
+ if(isFilm(k))song.pause()
+ if(isFilm(k)||k==='music'){waiting=false;cabin.pause()}
  if(featured.includes(k))chosen=k
  const pending=window.journey?.page(k,k==='cognition'?bookRoute().part:-1)
  if(k==='observatory'){
@@ -363,9 +367,9 @@ function render(){
   return
  }
  current=k
- stage.innerHTML=k==='bridge'?bridge():k==='desk'?desk():k==='music'?player():k==='film'?movie():isBookId(k)?bookPage(k):readPage(k)
+ stage.innerHTML=k==='bridge'?bridge():k==='desk'?desk():k==='music'?player():isFilm(k)?movie(k):isBookId(k)?bookPage(k):readPage(k)
  if(k==='bridge'){showDrawer('catalog',false);frameCabin();refreshHelm();syncDeck(flightMode);onboard.mount();stopCruise=cruise($('.outside'),$('.instruments canvas'),flightMode,onboard.sample);autoMusic()}
- if(k==='film'){let v=$('video');v.onplay=()=>{song.pause();cabin.pause()};if(lastVideo)v.currentTime=lastVideo;v.onerror=()=>toast("影片未能载入，请重新打开短片")}
+ if(isFilm(k)){let v=$('video');v.onplay=()=>{song.pause();cabin.pause()};if(lastVideo&&lastVideoKey===k)v.currentTime=lastVideo;v.onerror=()=>toast("影片未能载入，请重新打开短片")}
  if(k==='music'){$('.timeline input').oninput=e=>{song.currentTime=+e.target.value;syncTime()};updateTracks()}
  scrollTo(0,0);audioUI();syncCabin();if(isBookId(k))positionBook();onboard.continueReading(k)
 }

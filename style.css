@@ -72,7 +72,7 @@ footer{margin-top:58px;padding-top:22px;border-top:1px solid var(--line);font:15
 .transport{justify-content:center;gap:30px;margin-top:26px}
 .big{width:66px;height:66px;border:none;background:#f2ecdf;color:#101416}.big svg{width:28px;height:28px}
 .movie{text-align:center;background:#060708}
-.movie video{display:block;background:black;max-width:100%;height:calc(100svh - 172px);max-height:1100px;aspect-ratio:9/16;margin:6px auto;object-fit:contain}
+.movie video{display:block;background:black;max-width:100%;height:calc(100svh - 236px);max-height:1100px;aspect-ratio:9/16;margin:6px auto;object-fit:contain}
 .movie h1{font-size:22px;margin:15px 0 4px}
 #mini{position:fixed;right:var(--pad);bottom:28px;display:flex;align-items:center;gap:12px;background:#101315ed;border-radius:30px;border:1px solid #ffffff40;padding:5px 13px 5px 5px;box-shadow:0 5px 30px #0003;z-index:5;font-size:14px}
 body:has(.home) #mini{bottom:18svh}
@@ -198,3 +198,8 @@ dialog:has(.virtual) .bar{position:sticky;top:-16px;z-index:1;background:#0d1418
 .cabinTrack>span{flex:1}.cabinTrack small{color:var(--dim);display:block;font:13px/1.7 system-ui,sans-serif}
 .listen .cabinTrack audio{width:min(46%,320px);margin:0}
 @media(max-width:730px){.cabinTrack{flex-direction:column;align-items:stretch;gap:8px}.listen .cabinTrack audio{width:100%}}
+/* Screening room: the three short films */
+.filmList{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;margin:12px auto 20px;padding:0 16px}
+.filmList a{color:var(--dim);font-size:14px;letter-spacing:.06em;min-height:40px;gap:8px}
+.filmList a:hover,.filmList a[aria-current=page]{color:var(--gold)}
+.filmList small{font-size:12px;opacity:.75;letter-spacing:.04em}
