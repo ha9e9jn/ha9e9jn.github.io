@@ -20,7 +20,7 @@ const libraryPages=(()=>{
    '《AI认知战》'+p.tag+'。'+first,'book.webp',{position:i+1,isPartOf:{'@type':'Book',name:volume.title,url:entries.cognition.url}})
  }
  entries.cognition.schema.hasPart=volume.parts.map((p,i)=>({'@type':'Chapter',name:p.title,url:entries['cognition/'+i].url}))
- const bookSlugs={sixthFloor:'/sixth-floor',oldWorld1:'/old-world-unextinguished',mondayEight:'/monday-eight'}
+ const bookSlugs={sixthFloor:'/sixth-floor',oldWorld1:'/old-world-unextinguished',mondayEight:'/monday-eight',worldEcho:'/world-echo'}
  if(typeof rcVolumes!=='undefined'){
   for(const [bookId,basePath] of Object.entries(bookSlugs)){
    const vol=rcVolumes[bookId]
@@ -60,7 +60,7 @@ const libraryPages=(()=>{
   const cleanPath=loc.pathname.length>1?loc.pathname.replace(/\/+$/,''):loc.pathname
   const page=byPath.get(loc.pathname)||byPath.get(cleanPath)||home
   const id=legacy?legacy[1]:Object.hasOwn(entries,hash)||hash==='desk'||hash==='observatory'?hash:page.id
-  const isBookPart=/^(?:cognition|sixthFloor|oldWorld1|mondayEight)\/\d+$/.test(id)
+  const isBookPart=/^(?:cognition|sixthFloor|oldWorld1|mondayEight|worldEcho)\/\d+$/.test(id)
   const target=legacy?.[2]||(isBookPart&&/^(p\d{1,4}|ref[0-7])$/.test(hash)?hash:'')
   return {id,target}
  }

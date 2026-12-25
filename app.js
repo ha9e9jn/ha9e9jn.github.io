@@ -26,6 +26,7 @@ const works={
  sixthFloor:['六楼，到了','小说','完整初稿','全 34 节','book'],
  oldWorld1:['旧世界不肯熄灭','小说','第一卷　相信','第 1–84 章','book'],
  mondayEight:['星期一早上八点','小说','短篇小说','全 17 节与尾声','book'],
+ worldEcho:['世界残响事务所','小说','第一卷《今天正常营业》','第 1–12 章','book'],
  odyssey:['《奥德赛》：这样也好，不必太好','影评','定稿','单篇','book'],
  letter:['旧邮路里回来的东西','小说','世界残响 · 未寄之信','第一章','mail','未寄之信'],
  music:['我以为我还来得及','歌曲','夜班车','03:36','music','夜班车'],
@@ -35,7 +36,7 @@ const works={
  bell:['门铃坏了三个月','小说','世界残响事务所 · 今天正常营业','第一章','book'],
  after:['我们凭什么说一件事情已经结束','书稿','判断之后','序章节选','book']
 }
-const featured=['cognition','sixthFloor','oldWorld1','mondayEight','odyssey','letter','music','film','alsoRight','iGotIt','bell','after']
+const featured=['cognition','sixthFloor','oldWorld1','mondayEight','worldEcho','odyssey','letter','music','film','alsoRight','iGotIt','bell','after']
 let chosen='letter',current='',cachedTime=0,timer,persistTimer
 function saved(key,value){try{if(value===undefined)return localStorage.getItem('ew1'+key);localStorage.setItem('ew1'+key,value)}catch{}}
 function toast(s){clearTimeout(timer);let el=$('#toast');el.innerText=s;el.style.opacity=1;timer=setTimeout(()=>el.style.opacity=0,2400)}
@@ -143,7 +144,7 @@ function autoMusic(){
 }
 // The user's very first gesture can unlock sound without a blocking entry screen.
 document.addEventListener('click',e=>{
- if(!waiting||!song.paused||!cabin.paused||!['bridge','desk','letter','bell','after','cognition','sixthFloor','oldWorld1','mondayEight','odyssey'].includes(current))return
+ if(!waiting||!song.paused||!cabin.paused||!['bridge','desk','letter','bell','after','cognition','sixthFloor','oldWorld1','mondayEight','worldEcho','odyssey'].includes(current))return
  if(e.target.closest('[data-melody],[data-do="radio"],[data-tune],[data-do="toggle"],[href="/upstairs"],[href="/night-bus"]'))return
  startMusic()
 },true)
@@ -319,7 +320,7 @@ function readPage(k){
  const tools=cabinSwitch+act('font','切换字号','','action','字<span class="optional">号</span>')+act('tone','切换阅读底色','theme')+act('mark','保存书签','mark')
  return '<div class="view read '+(saved('tone')==='night'?'':'paper')+'" style="--size:'+size+'px">'+top(tools)+'<article><div class="bar"><span class="sub">'+more+'　/　'+sub+'</span>'+(Number(saved('mark'+k))>0?act('resume','回到书签','','tiny','回到书签'):'')+'</div><h1>'+t+'</h1>'+
  (k==='odyssey'&&typeof rcEssays!=='undefined'?rcEssays.odyssey.body:manuscripts[k]).split(/\r?\n/).filter(p=>p.trim()).map(p=>'<p>'+p.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>').join('')+
- '<footer class="bar"><span>'+(k==='after'?'序章节选完':k==='odyssey'?'全文完':'第一章完')+'</span><a class="action" href="/#desk">回到工作台</a></footer></article></div>'
+ '<footer class="bar"><span>'+(k==='after'?'序章节选完':k==='odyssey'?'全文完':'第一章完')+'</span>'+(k==='bell'?'<a href="/world-echo">阅读《世界残响事务所》第一卷　→</a>':'')+'<a class="action" href="/#desk">回到工作台</a></footer></article></div>'
 }
 function player(){return '<div class="view listen">'+top('')+'<div class="player"><img src="/cover.webp" alt="夜班车，车窗外的路灯"><div class="panel"><div class="meta">单曲　/　夜班车</div><h1>我以为我还来得及</h1><div class="timeline"><div class="wave">'+shape.map(v=>'<i style="height:'+Math.min(98,Math.max(4,(v-24)*1.6))+'%"></i>').join('')+'</div><input aria-label="歌曲进度" type="range" min="0" max="216" step=".1" value="0"></div><div class="time bar"><span id="time">00:00</span>03:36</div><div class="row transport">'+act('back','后退十秒','back','circle')+act('toggle','播放','play','big circle playButton')+act('next','前进十秒','next','circle')+'</div></div></div>'+cabinTracks()+'</div>'}
 function cabinTracks(){return '<section class="cabinTracks" aria-label="舱内音乐"><h2>舱内音乐</h2><div class="tunes">'+tracks.map(({title:name,seconds},i)=>'<button class="track" data-tune="'+i+'"><span class="circle"></span><span>'+name+'<small>纯音乐　/　'+time(seconds)+'</small></span></button>').join('')+'</div></section>'}
