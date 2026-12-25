@@ -25,6 +25,7 @@ const works={
  cognition:[volume.title,'书籍',volume.sub,'全书','book'],
  sixthFloor:['六楼，到了','小说','完整初稿','全 34 节','book'],
  oldWorld1:['旧世界不肯熄灭','小说','第一卷　相信','第 1–84 章','book'],
+ mondayEight:['星期一早上八点','小说','短篇小说','全 17 节与尾声','book'],
  odyssey:['《奥德赛》：这样也好，不必太好','影评','定稿','单篇','book'],
  letter:['旧邮路里回来的东西','小说','世界残响 · 未寄之信','第一章','mail','未寄之信'],
  music:['我以为我还来得及','歌曲','夜班车','03:36','music','夜班车'],
@@ -34,7 +35,7 @@ const works={
  bell:['门铃坏了三个月','小说','世界残响事务所 · 今天正常营业','第一章','book'],
  after:['我们凭什么说一件事情已经结束','书稿','判断之后','序章节选','book']
 }
-const featured=['cognition','sixthFloor','oldWorld1','odyssey','letter','music','film','alsoRight','iGotIt','bell','after']
+const featured=['cognition','sixthFloor','oldWorld1','mondayEight','odyssey','letter','music','film','alsoRight','iGotIt','bell','after']
 let chosen='letter',current='',cachedTime=0,timer,persistTimer
 function saved(key,value){try{if(value===undefined)return localStorage.getItem('ew1'+key);localStorage.setItem('ew1'+key,value)}catch{}}
 function toast(s){clearTimeout(timer);let el=$('#toast');el.innerText=s;el.style.opacity=1;timer=setTimeout(()=>el.style.opacity=0,2400)}
@@ -142,7 +143,7 @@ function autoMusic(){
 }
 // The user's very first gesture can unlock sound without a blocking entry screen.
 document.addEventListener('click',e=>{
- if(!waiting||!song.paused||!cabin.paused||!['bridge','desk','letter','bell','after','cognition','sixthFloor','oldWorld1','odyssey'].includes(current))return
+ if(!waiting||!song.paused||!cabin.paused||!['bridge','desk','letter','bell','after','cognition','sixthFloor','oldWorld1','mondayEight','odyssey'].includes(current))return
  if(e.target.closest('[data-melody],[data-do="radio"],[data-tune],[data-do="toggle"],[href="/upstairs"],[href="/night-bus"]'))return
  startMusic()
 },true)
