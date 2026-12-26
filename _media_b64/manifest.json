@@ -57,5 +57,21 @@
   "chunks": [
    "poster_i_got_it.jpg.00.b64"
   ]
+ },
+ {
+  "path": "cabin-v2/fonts/chill-kai.woff2",
+  "bytes": 96256,
+  "sha256": "ba52adcdf6f87e57fc773546226568f9143c3d841c674f41fe12e8237a93d13d",
+  "chunks": [
+   "chill-kai.woff2.00.b64"
+  ]
+ },
+ {
+  "path": "cabin-v2/fonts/menu.woff2",
+  "bytes": 11912,
+  "sha256": "4bdbdcfed9285a20c7fa95b8f472a2ded32bc66f795b6166913d8512853742fd",
+  "chunks": [
+   "menu.woff2.00.b64"
+  ]
  }
 ]

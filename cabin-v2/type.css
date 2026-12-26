@@ -1,0 +1,8 @@
+@font-face{font-family:"Cabin Kai";font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/chill-kai.woff2") format("woff2")}
+:root{--cabin-type:"Cabin Kai","Cabin Menu","Kaiti SC","STKaiti","Songti SC","Noto Serif CJK SC",serif}
+@font-face{font-family:"Cabin Menu";font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/menu.woff2") format("woff2")}
+.bridge .archiveMark span{font:400 clamp(1.48rem,2.1vw,1.9rem)/1.32 var(--cabin-type);letter-spacing:.14em}
+.bridge .archiveMark small{font:400 clamp(.94rem,1.12vw,1.06rem)/1.6 var(--cabin-type);letter-spacing:.04em;color:#dfd6c9;margin-top:3px}
+.bridge:not(.atHelm) .radio .ambience span,.bridge:not(.atHelm) .onboard .receiver>span,.bridge .compartments :is(summary,a,button),.bridge .ew-find .ew-tip{font-family:var(--cabin-type);font-weight:400}
+.bridge .ew-find.ew-reveal .ew-tip{opacity:1}
+@media(max-width:360px){.bridge .archiveMark small{font-size:.85rem}}
