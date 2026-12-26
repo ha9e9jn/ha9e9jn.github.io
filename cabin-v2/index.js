@@ -17,7 +17,7 @@ export function mount(room,{legacy=null}={}){
  room.append(host)
  const recovered=read(),state=recovered&&typeof recovered==='object'&&!Array.isArray(recovered)?recovered:{}, choices={...defaults,...state.layout}
  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
- let timer,focusKey,audio
+ let focusKey,audio
  function play(kind){
    if(!choices.sound)return
    try{
@@ -45,7 +45,7 @@ export function mount(room,{legacy=null}={}){
      const b=document.createElement('button')
      b.type='button';b.className='object '+id;b.setAttribute('aria-label',name)
      b.innerHTML=art+'<span class="hint">'+name+'</span>'
-     b.onclick=()=>{focusKey=id;clear();slot.open(item,ctx)}
+     b.onclick=()=>{focusKey=id;slot.open(item,ctx)}
      layer.append(b)
    }
  }
@@ -93,17 +93,7 @@ export function mount(room,{legacy=null}={}){
      state.layout={...choices};save();draw()
    })
  }
- function clear(){
-   clearTimeout(timer);layer.classList.remove('finding');legacy?.classList.remove('ew-reveal')
- }
- function find(){
-   if(!layer.children.length&&(!legacy||legacy.style.display==='none')){arrange();return}
-   clear();layer.classList.add('finding')
-   legacy?.classList.add('ew-reveal')
-   timer=setTimeout(clear,5500)
- }
  function rotate(){
-   clear()
    if(state.pinned){
      const repeat=choices.post==='letter'&&legacy&&new URL(legacy.href).searchParams.has('letter')
      state.pinned=false;choices.post=defaults.post;state.layout={...choices};save()
@@ -113,8 +103,8 @@ export function mount(room,{legacy=null}={}){
    draw()
    if(legacy?.style.display==='none'&&document.activeElement===legacy)layer.querySelector('.post')?.focus({preventScroll:true})
  }
- return {find,arrange,rotate,destroy(){
-   clear();dialog.close();audio?.close();host.remove()
+ return {arrange,rotate,destroy(){
+   dialog.close();audio?.close();host.remove()
    if(legacy)legacy.style.display=oldDisplay
  }}
 }

@@ -10,9 +10,9 @@ button:focus-visible,a:focus-visible,input:focus-visible+span{outline:2px solid 
 .chime{left:51.38%;top:67.15%;width:4.6%;height:1.9%}
 .chime .lamp{width:90%;height:35%;border-radius:40%;background:radial-gradient(ellipse,#ffe0a5,transparent 74%);opacity:0;box-shadow:0 0 10px #ffbb6d66;transition:opacity .3s}
 .hint{position:absolute;top:calc(100% + 5px);padding:3px 6px;font-size:.95rem;line-height:1.5;font-weight:400;color:#edd9be;white-space:nowrap;opacity:0;pointer-events:none;text-shadow:0 1px 3px black,0 0 8px black;transition:opacity .32s}
-.finding .hint,.object:focus-visible .hint{opacity:1}
-.finding .lamp,.chime:focus-visible .lamp,.chime:active .lamp{opacity:.88}
-.finding .post svg,.post:focus-visible svg{opacity:1;filter:brightness(1.3) drop-shadow(0 0 3px #d69b5644)}
+.object:focus-visible .hint{opacity:1}
+.chime:focus-visible .lamp,.chime:active .lamp{opacity:.88}
+.post:focus-visible svg{opacity:1;filter:brightness(1.3) drop-shadow(0 0 3px #d69b5644)}
 @media(hover:hover){.chime:hover .lamp{opacity:.38}.post:hover svg{opacity:1}}
 @media(max-aspect-ratio:24/25){
  /* Alternate portrait plate, 941 x 1672. */

@@ -20,7 +20,7 @@ function sync(){
  active=mount(room,{legacy:item})
  const nav=room.closest('.bridge').querySelector('.compartments nav')
  if(!nav)return
- for(const [name,action] of [['找一找','find'],['舱内布置','arrange']]){
+ for(const [name,action] of [['舱内布置','arrange']]){
    const button=document.createElement('button')
    button.type='button';button.textContent=name
    if(action==='arrange')button.setAttribute('aria-haspopup','dialog')

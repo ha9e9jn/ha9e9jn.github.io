@@ -12,7 +12,7 @@ style.textContent=`
 .ew-find:focus-visible .ew-tip{opacity:1}
 @media(hover:hover){.ew-find:hover .ew-tip{opacity:1}.passage .ew-find:hover svg{filter:brightness(1.3)}}
 .passage .ew-find:active svg{filter:brightness(1.45)}
-.bridge .passage .approach{z-index:3}.bridge.atHelm .ew-swap,.bridge.atHelm .ew-find{display:none}
+.bridge .passage .approach{z-index:3}.bridge.atHelm .ew-find{display:none}
 @media(max-aspect-ratio:24/25){.passage .ew-find{top:55.45%;left:37.1%;width:9.7%;height:3.3%}.passage .ew-find:before{right:30%;min-width:46px;min-height:48px}}
 @media(prefers-reduced-motion:reduce){.passage .ew-find *{transition:none!important}}
 `;
@@ -96,13 +96,6 @@ function icon(body){return `<svg viewBox="0 0 120 64" preserveAspectRatio="none"
 </defs>${body}</svg>`}
 function mount(force=false){
  const room=document.querySelector('.bridge .passage');if(!room)return;
- const nav=room.closest('.bridge').querySelector('.compartments nav')
- if(nav&&!nav.querySelector('.ew-swap')){
-   const swap=document.createElement('button')
-   swap.type='button';swap.className='ew-swap';swap.textContent='换一件'
-   swap.addEventListener('click',()=>{mount(true);nav.closest('details').open=false;room.querySelector('.ew-find')?.focus({preventScroll:true})})
-   nav.append(swap)
- }
  let item=room.querySelector('.ew-find');if(item&&!force)return;
  if(!item){item=document.createElement('a');item.className='ew-find';room.append(item)}
  const [label,path,body]=props[next()];item.setAttribute('aria-label',label);item.href=new URL(path,base);
