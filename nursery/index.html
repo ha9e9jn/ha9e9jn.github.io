@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e10">
+<meta name="robots" content="noindex">
+<link rel="preload" href="garden/sprout.png" as="image"><title>地球方向 · 植物培养室</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="kai.woff2?v=growth2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="room.css?v=worktop6">
+</head>
+<body>
+<main>
+<header><h1><a class="homeport" href="/" aria-label="回到驾驶室" title="回到驾驶室"><img src="mark.svg" alt=""></a><span id="room">植物培养室</span></h1><nav><button id="detail" aria-label="近看植物" title="近看植物"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6m-3 -3v6"/></svg></button><button id="shelf">花架</button><button id="switch">维修间</button></nav></header>
+<section id="green" aria-label="植物培养室">
+<div class="sky"><h2 id="title"></h2><p id="line" aria-live="polite"></p></div>
+<button id="plant" aria-label="轻碰叶片"><canvas width="1086" height="1448" aria-hidden="true"></canvas></button>
+<div id="table"></div>
+<div class="actions" id="choices"></div>
+</section>
+<section id="fix" hidden aria-label="维修间">
+<div class="box">
+<i></i><i></i><i></i><i></i>
+<div class="label"><b>夜班呼叫器</b><span>EW &nbsp; / &nbsp; 07</span></div>
+<div class="crt" role="status"><div id="reply"></div></div>
+<div class="control"><div class="dial"><div id="lamp"></div><div class="grill"></div></div>
+<button id="push" aria-label="按红色按钮"><span></span></button></div>
+<div class="tape">坏了，别按。</div>
+</div>
+<div class="actions"><button id="reset">重新呼叫</button><button id="audio">声音开</button></div>
+</section>
+<dialog><div class="top"><h2 id="subject"></h2><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+<dialog id="gallery" aria-labelledby="artName">
+<div class="artTop"><h2 id="artName"></h2><button aria-label="回到培养室" id="back">×</button></div>
+<button id="portrait" aria-label="放大原画"><canvas id="art" width="1086" height="1448" role="img"></canvas></button>
+<div id="flowers"></div>
+</dialog></main>
+<script type="module" src="night.js?v=worktop6"></script>
+</body></html>

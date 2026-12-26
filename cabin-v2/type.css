@@ -5,3 +5,5 @@
 .bridge .archiveMark small{font:400 clamp(.94rem,1.12vw,1.06rem)/1.6 var(--cabin-type);letter-spacing:.04em;color:#dfd6c9;margin-top:3px}
 .bridge:not(.atHelm) .radio .ambience span,.bridge:not(.atHelm) .onboard .receiver>span,.bridge .compartments :is(summary,a,button),.bridge .ew-find .ew-tip{font-family:var(--cabin-type);font-weight:400}
 @media(max-width:360px){.bridge .archiveMark small{font-size:.85rem}}
+@font-face{font-family:"Nursery Kai";font-weight:400;font-display:swap;src:url("/nursery/kai.woff2") format("woff2")}
+.bridge .compartments a[href="/nursery/"]{font-family:"Nursery Kai",var(--cabin-type)}
