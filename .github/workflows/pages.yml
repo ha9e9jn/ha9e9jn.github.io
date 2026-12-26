@@ -32,6 +32,7 @@ jobs:
               data = b''.join(base64.b64decode((root / c).read_text()) for c in item['chunks'])
               assert len(data) == item['bytes'], item['path']
               assert hashlib.sha256(data).hexdigest() == item['sha256'], item['path']
+              Path(item['path']).parent.mkdir(parents=True, exist_ok=True)
               Path(item['path']).write_bytes(data)
               print('restored', item['path'], len(data))
           PY
