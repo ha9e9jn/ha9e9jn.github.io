@@ -182,5 +182,47 @@
   "chunks": [
    "nursery-specimens-items2.webp.00.b64"
   ]
+ },
+ {
+  "path": "darkroom/cap.webp",
+  "bytes": 32228,
+  "sha256": "a93ca71e03781151c4ae09f38608f368ab35c5293467fbcc4daff6623e37f086",
+  "chunks": [
+   "darkroom-cap.webp.00.b64"
+  ]
+ },
+ {
+  "path": "darkroom/darkroom-kai.woff2",
+  "bytes": 85616,
+  "sha256": "0d29dd729f313a05e93641f94f7c5cf045d12e649a1a2fa14d705258db10fcff",
+  "chunks": [
+   "darkroom-darkroom-kai.woff2.00.b64"
+  ]
+ },
+ {
+  "path": "darkroom/feed.webp",
+  "bytes": 64338,
+  "sha256": "aea787a2ac5eb1c2ba408bf18270e0ee7742d83de3a8b7fbfe41b458beb5e7b3",
+  "chunks": [
+   "darkroom-feed.webp.00.b64"
+  ]
+ },
+ {
+  "path": "darkroom/fibre.webp",
+  "bytes": 163986,
+  "sha256": "47391680ac7b3f47385a901727a83007174340cbf1bc06df431b2e2c019ff7ad",
+  "chunks": [
+   "darkroom-fibre.webp.00.b64"
+  ]
+ },
+ {
+  "path": "darkroom/room.webp",
+  "bytes": 555142,
+  "sha256": "d41aa762fa51f846f0a96ba9822ac1e3969be884416e829e29de541c65119e5b",
+  "chunks": [
+   "darkroom-room.webp.00.b64",
+   "darkroom-room.webp.01.b64",
+   "darkroom-room.webp.02.b64"
+  ]
  }
 ]
