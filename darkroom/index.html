@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10"><meta name="robots" content="noindex">
+<title>地球方向 · 星空暗房</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="room.webp" as="image">
+<link rel="preload" as="image" href="cap.webp">
+<link rel="preload" as="image" href="feed.webp">
+<link rel="preload" href="darkroom-kai.woff2?v=5" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fibre.webp" as="image">
+<link rel="stylesheet" href="dark.css?v=silver5">
+</head>
+<body>
+<main id="cabin" data-phase="idle">
+<div id="room">
+<div id="stars"></div>
+<button id="samples" aria-label="看挂在窗边的样片"></button>
+<div id="light"></div>
+<button id="stopper" aria-label="取下镜头盖"><span></span></button>
+<button id="pinhole" aria-label="合上快门" hidden></button>
+<button id="sheet" aria-label="把相纸放入显影盘" hidden></button>
+<button id="pan" aria-label="显影盘" disabled><span id="print"><canvas id="bath" width="600" height="400"></canvas></span><i id="ripple"></i></button>
+</div>
+<header><h1><a class="homeport" href="/" aria-label="回到驾驶室" title="回到驾驶室"><img src="mark.svg" alt=""></a>星空暗房</h1>
+<nav><button id="sound" aria-label="开启声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="silent" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+<button id="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5H3v16h15v-2M6 3h15v15H6Zm0 11 5-5 3 3 2-2 5 5"/><circle cx="17" cy="7" r="1"/></svg>相册</button></nav></header>
+<div id="chronos" hidden><small id="tickerTitle">正在曝光</small><time id="timer"></time><div id="trace">快门开得久些，星光就走得远些。</div><div id="away"></div></div>
+<div id="cue"><button id="hint"></button></div>
+<div id="warn" role="status"></div>
+</main>
+<dialog id="drawer"><div class="top"><h2 id="heading" tabindex="-1" autofocus>相册</h2><button class="close" aria-label="回到暗房">×</button></div><a id="compare" href="compare.html">相纸对照　›</a><div id="collection"></div></dialog>
+<dialog id="viewer"><div class="top"><button id="prev">‹　相册</button><button class="close" aria-label="回到暗房">×</button></div>
+<div id="view" tabindex="-1" autofocus><img id="photo" alt="显影完成的星轨相片"></div>
+<div id="options"><p id="caption"></p><p id="story" hidden></p><div><a download id="save">保存相片</a><button id="next">再拍一张</button></div><small id="hold">也可以长按相片保存</small></div></dialog>
+<script type="module" src="dark.js?v=silver5"></script>
+</body></html>

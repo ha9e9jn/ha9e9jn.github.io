@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#090d11">
+<title>星空暗房 · 相纸对照</title><link rel="icon" href="mark.svg">
+<link rel="preload" href="darkroom-kai.woff2?v=5" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fibre.webp" as="image">
+<link rel="stylesheet" href="dark.css?v=silver5"><link rel="stylesheet" href="compare.css?v=silver5">
+</head>
+<body>
+<div class="bench">
+<div class="bar"><h1><img src="mark.svg" alt="">相纸对照</h1><a href="./">回到暗房　↗</a></div>
+<div id="times" aria-label="曝光时长" role="group"></div>
+<p id="trace" aria-live="polite"></p>
+<section id="pair" aria-label="并排样片"></section>
+<footer><p id="note" aria-live="polite"></p></footer>
+</div>
+<dialog id="loupe">
+<div class="top"><h2 id="fullLabel" tabindex="-1" autofocus></h2><button id="close" class="close" aria-label="关闭大图">×</button></div>
+<button id="frame" aria-label="放大细节"><canvas id="large" width="1800" height="1200"></canvas></button>
+<div class="switch"><button id="swap">切换相纸</button><a id="download" download>保存样片</a></div>
+</dialog>
+<script type="module" src="compare.js?v=silver5"></script>
+</body></html>
