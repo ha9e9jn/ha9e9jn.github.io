@@ -1,4 +1,4 @@
-import {show,item,rest,replay,touchPlant,paintPortrait} from './plant.js?v=worktop8'
+import {show,item,rest,replay,touchPlant,paintPortrait} from './plant.js?v=worktop9'
 const $=id=>document.getElementById(id)
 const originals=[
  ['一颗纽扣','《六楼，到了》第四节','那天一家人趴在地上捡了十分钟。弟弟说少了一颗。会是这颗吗？','/sixth-floor/4/#p12','六盏灯','碰一碰花，看看第六盏灯。','六……楼，到了。'],
